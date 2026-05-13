@@ -140,7 +140,7 @@ CREATE TABLE searches (
 
 ```yaml
 ezproxy:
-  url: "https://ezproxy.ugm.ac.id/login"
+  url: "https://ezproxy.example.com/login"
   login_timeout: 300
 
 databases:

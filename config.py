@@ -14,7 +14,7 @@ import yaml
 
 DEFAULT_CONFIG = """
 ezproxy:
-  url: "https://ezproxy.ugm.ac.id/login"
+  url: "https://ezproxy.example.com/login"
   login_timeout: 300
   login_check_url: "https://ieeexplore.ieee.org"
 
@@ -30,11 +30,13 @@ databases:
     search_url: "https://link.springer.com/search?query={query}"
 
 download:
-  max_per_database: 5
-  delay_min: 2
-  delay_max: 4
-  retry_max: 3
-  timeout: 30
+  max_per_database: 3
+  delay_min: 5
+  delay_max: 12
+  delay_page_min: 8
+  delay_page_max: 15
+  retry_max: 2
+  timeout: 45
   headless: false
 
 paths:
@@ -57,13 +59,13 @@ def load_config(config_path: str = "config.yaml") -> dict:
         return yaml.safe_load(DEFAULT_CONFIG)
 
 
-def to_ezproxy_url(url: str, ezproxy_domain: str = "ezproxy.ugm.ac.id") -> str:
+def to_ezproxy_url(url: str, ezproxy_domain: str = "ezproxy.example.com") -> str:
     """
     Transform a URL to its ezproxy-proxied version.
 
     Example:
         https://ieeexplore.ieee.org/document/123
-        → https://ieeexplore-ieee-org.ezproxy.ugm.ac.id/document/123
+        → https://ieeexplore-ieee-org.ezproxy.example.com/document/123
     """
     parsed = urlparse(url)
     netloc = parsed.netloc
